@@ -1,0 +1,266 @@
+/* ═══════════════════════════════════════════════════════
+   file_uploader.css  –  estilos para <file-uploader>
+   Cargado con <link> dentro del Shadow DOM
+   ═══════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Raíz ───────────────────────────────────────────────── */
+.uploader-root {
+  font-family: 'Inter', system-ui, sans-serif;
+  width: 100%;
+}
+
+/* ══════════════════════════════════════════════════════════
+   DROP ZONE BASE
+   ══════════════════════════════════════════════════════════ */
+.drop-zone {
+  position: relative;
+  border: 1.5px dashed #d1d5db;
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+  outline: none;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+
+  /* En idle tiene padding y contenido centrado */
+  padding: 2.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+  border-color: #22c55e;
+  background: #f9fffe;
+}
+
+/* Cuando tiene preview la imagen llena el drop-zone sin padding */
+.drop-zone.has-preview {
+  padding: 0;
+  cursor: default;
+}
+
+/* Documentos: vuelve al padding pero con fondo sutil */
+.drop-zone.has-preview--doc {
+  padding: 1.5rem;
+  cursor: default;
+  background: #fafafa;
+}
+
+/* ── Ripple ─────────────────────────────────────────────── */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  pointer-events: none;
+  background: rgba(34, 197, 94, .12);
+  animation: ripple .5s linear forwards;
+}
+@keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+/* ══════════════════════════════════════════════════════════
+   IDLE STATE
+   ══════════════════════════════════════════════════════════ */
+.idle-state {
+  display: flex;           /* JS lo pone en flex/none */
+  flex-direction: column;
+  align-items: center;
+  gap: .55rem;
+  width: 100%;
+}
+
+.upload-icon-wrap {
+  width: 44px;
+  height: 44px;
+  margin-bottom: .2rem;
+}
+.upload-icon-wrap svg { width: 100%; height: 100%; }
+
+.idle-label {
+  font-size: .9375rem;
+  font-weight: 600;
+  color: #314158;
+  letter-spacing: -.01em;
+}
+.idle-hint {
+  font-size: .8125rem;
+  color: #6b7280;
+  line-height: 1.55;
+  max-width: 380px;
+  text-align: center;
+}
+
+/* ══════════════════════════════════════════════════════════
+   PREVIEW — IMAGEN
+   Ocupa todo el drop-zone. La barra de acciones flota abajo.
+   ══════════════════════════════════════════════════════════ */
+.preview-image {
+  display: none;           /* JS lo muestra con display:block */
+  position: relative;
+  width: 100%;
+  line-height: 0;
+  animation: fadeIn .28s ease;
+}
+
+.preview-image img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+}
+
+/* Barra inferior semitransparente sobre la imagen */
+.preview-image__overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.62) 0%, transparent 100%);
+  border-radius: 0 0 10px 10px;
+  padding: .65rem .85rem .7rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.preview-image__info {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+}
+
+.preview-image__info span {
+  font-size: .775rem;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview-image__size {
+  color: rgba(255,255,255,.7) !important;
+  flex-shrink: 0;
+}
+
+.preview-image__actions {
+  display: flex;
+  gap: .45rem;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════════════════
+   PREVIEW — DOCUMENTO
+   Fila horizontal: ícono | info | botones
+   ══════════════════════════════════════════════════════════ */
+.preview-doc {
+  display: none;           /* JS lo muestra con display:flex */
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  animation: fadeIn .28s ease;
+}
+
+.preview-doc__icon {
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.preview-doc__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+}
+
+.preview-doc__name {
+  font-size: .875rem;
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview-doc__meta {
+  font-size: .775rem;
+  color: #9ca3af;
+}
+
+.preview-doc__check {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .775rem;
+  font-weight: 500;
+  color: #16a34a;
+  margin-top: .1rem;
+}
+
+.preview-doc__actions {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BOTONES
+   ══════════════════════════════════════════════════════════ */
+.btn {
+  padding: .35rem .85rem;
+  border-radius: 7px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: .78rem;
+  font-weight: 600;
+  transition: background .15s, transform .1s;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(.96); }
+
+.btn-change { background: rgba(220,252,231,.9); color: #15803d; }
+.btn-change:hover { background: #bbf7d0; }
+
+.btn-remove { background: rgba(254,226,226,.9); color: #b91c1c; }
+.btn-remove:hover { background: #fecaca; }
+
+/* ══════════════════════════════════════════════════════════
+   ERROR
+   ══════════════════════════════════════════════════════════ */
+.error-msg {
+  display: none;
+  margin-top: .6rem;
+  font-size: .78rem;
+  color: #b91c1c;
+  background: #fee2e2;
+  border-radius: 7px;
+  padding: .45rem .85rem;
+}
+.error-msg.visible {
+  display: block;
+  animation: shake .28s ease;
+}
+
+/* ══════════════════════════════════════════════════════════
+   ANIMACIONES
+   ══════════════════════════════════════════════════════════ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(.97); }
+  to   { opacity: 1; transform: scale(1);   }
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0);  }
+  25%     { transform: translateX(-4px); }
+  75%     { transform: translateX(4px);  }
+}

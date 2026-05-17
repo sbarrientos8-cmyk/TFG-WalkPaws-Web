@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar refugio</title>
+    <link rel="stylesheet" href="css/sites/register.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+</head>
+<body>
+    <header>
+        <div id="returnContainer">
+            <img src="images/icons/arrow.svg"/>
+            <a href="index.html">Volver al inicio</a>
+        </div>
+        <label id="compName">WalkPaws</label>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <h1>Registrar refugio</h1>
+            <p>Únete a nuestra plataforma y ayuda a más animales a encontrar un hogar. Completa los datos de tu organización a continuación.</p>
+        </div>
+
+        <!-- INFORMACIÓN GENERAL -->
+        <section class="info-container">
+            <article class="info-header">
+                <div class="info-icon-container">
+                    <img src="images/icons/company.svg"/>
+                </div>
+                <h2>Información General</h2>
+            </article>
+
+            <article class="info-imputs-list">
+                <div class="form-input">
+                    <label for="name">Nombre del refugio</label>
+                    <input id="name" type="text" placeholder="Ej. Huellitas Felices" required/>
+                </div>
+
+                <div class="form-input">
+                    <label for="description">Describe brevemente el refugio</label>
+                    <input id="description" type="text" placeholder="Nuestra misión es..." />
+                </div>
+
+                <div class="form-input">
+                    <label for="phone">Número de teléfono</label>
+                    <input id="phone" type="tel" placeholder="+34 600 000 000" required/>
+                </div>
+
+                <div class="form-input">
+                    <label for="contact_email">Correo electrónico</label>
+                    <input id="contact_email" type="email" placeholder="contacto@refugio.com" required/>
+                </div>
+
+                <div class="form-input">
+                    <label for="password">Contraseña</label>
+                    <input id="password" type="password" placeholder="········" required/>
+                </div>
+
+                <div class="form-input">
+                    <label for="confirmPassword">Confirmar contraseña</label>
+                    <input id="confirmPassword" type="password" placeholder="········" required/>
+                </div>
+            </article>
+        </section>
+
+        <!-- DIRECCIÓN Y UBICACIÓN -->
+        <section class="info-container">
+            <article class="info-header">
+                <div class="info-icon-container">
+                    <img src="images/icons/map_point.svg"/>
+                </div>
+                <h2>Dirección y Ubicación</h2>
+            </article>
+
+            <article class="info-imputs-list map-section">
+                <div class="form-input">
+                    <label for="street">Calle</label>
+                    <input id="street" type="text" placeholder="Av. de los Animales, 123" readonly/>
+                </div>
+
+                <div class="form-input">
+                    <label for="postcode">Código postal</label>
+                    <input id="postcode" type="text" placeholder="28001" readonly/>
+                </div>
+
+                <div class="form-input">
+                    <label for="city">Ciudad</label>
+                    <input id="city" type="text" placeholder="Madrid" readonly/>
+                </div>
+
+                <div class="form-input">
+                    <label for="country">País</label>
+                    <input id="country" type="text" placeholder="España" readonly/>
+                </div>
+            </article>
+
+            <article class="map-container">
+                <label>Selecciona la ubicación exacta del refugio</label>
+                <p>Haz clic en el mapa para marcar la ubicación exacta del refugio.</p>
+                <div id="map"></div>
+
+                <input type="hidden" id="latitude" name="latitude">
+                <input type="hidden" id="longitude" name="longitude">
+                <input type="hidden" id="formatted_address" name="formatted_address">
+                <input type="hidden" id="place_id" name="place_id">
+            </article>
+        </section>
+
+        <!-- DOCUMENTACIÓN -->
+        <section class="info-container files-uploader-container">
+            <article class="info-header document-header">
+                <div class="info-icon-container">
+                    <img src="images/icons/document.svg"/>
+                </div>
+                <h2>Documentación</h2>
+            </article>
+
+            <h2 class="header-upload">Imagen del refugio</h2>
+            <file-uploader
+                class="uploader"
+                id="uploader-img"
+                label="Seleccionar archivo o arrástralo aquí"
+                hint="Sube una imagen clara de la fachada, instalaciones o logo del refugio. Formatos recomendados: JPG, PNG (Max 5MB)."
+                accept="image/jpeg,image/png,image/webp"
+                max-size="5"
+            ></file-uploader>
+
+            <hr/>
+
+            <h2 class="header-upload">Documento de verificación</h2>
+            <file-uploader
+                class="uploader"
+                id="uploader-pdf"
+                label="Adjuntar documento (PDF, JPG, PNG)"
+                hint="Sube un documento que acredite que el centro es un refugio o asociación registrada. Máximo 10 MB."
+                accept="application/pdf,image/jpeg,image/png"
+                max-size="10"
+            ></file-uploader>
+        </section>
+
+        <hr/>
+
+        <p id="formError" class="form-error"></p>
+        <p id="formSuccess" class="form-success"></p>
+
+        <button type="submit" id="submitButton">Completar Registro</button>
+    </main>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="components/fileUploader/fileUploader.js"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>

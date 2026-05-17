@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noticias - WalkPaws</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/sidebar_style.css">
+    <link rel="stylesheet" href="css/sites/news.css" />
+</head>
+<body>
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2 id="topbarTitle">Noticias</h2>
+
+            <div class="user-info">
+                <div class="user-details">
+                    <p id="topbarShelterName">Cargando refugio...</p>
+                    <span id="topbarShelterEmail">Cargando email...</span>
+                </div>
+                <img id="topbarShelterPhoto" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Refugio">
+            </div>
+        </header>
+
+        <div class="page-wrap">
+            <h1 class="page-title">Noticias del refugio</h1>
+            <p class="page-subtitle">Publica novedades del refugio y consulta todas las noticias que ya has compartido.</p>
+
+            <div class="content-stack">
+                <section class="card">
+                    <h3 class="section-title">Nueva noticia</h3>
+                    <p class="section-subtitle">Añade al menos un título y una descripción. La foto es opcional.</p>
+
+                    <form id="newsForm">
+                        <div class="news-form-layout">
+                            <div class="photo-panel">
+                                <div class="photo-preview" id="newsPhotoPreview">
+                                    <img id="newsPhotoImage" alt="Vista previa de la noticia">
+                                    <div class="photo-placeholder">
+                                        <i class="fas fa-image"></i>
+                                        <span>Selecciona una imagen para la noticia</span>
+                                    </div>
+                                </div>
+
+                                <label class="photo-btn" for="newsImage">
+                                    <i class="fas fa-upload"></i>
+                                    <span>Subir foto</span>
+                                </label>
+                                <input id="newsImage" class="hidden-input" type="file" accept="image/*">
+                                <p class="photo-note">Formatos recomendados: JPG o PNG.</p>
+                            </div>
+
+                            <div class="form-column">
+                                <div class="field-group">
+                                    <label for="newsTitle">Título</label>
+                                    <input id="newsTitle" type="text" maxlength="180" placeholder="Escribe el título de la noticia">
+                                </div>
+
+                                <div class="field-group">
+                                    <label for="newsDescription">Descripción</label>
+                                    <textarea id="newsDescription" placeholder="Cuenta la noticia, actualización o novedad que quieres publicar"></textarea>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button id="submitNewsButton" class="btn-submit" type="submit">
+                                        <i class="fas fa-paper-plane"></i>
+                                        <span>Subir</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="english-news-section">
+                            <h4 class="language-title">
+                                <img class="language-flag" src="images/icons/uk-flag.svg" alt="Bandera británica">
+                                Informaci&oacute;n en ingl&eacute;s
+                            </h4>
+                            <p class="language-subtitle">Opcional, por si quieres mostrar tambi&eacute;n la publicaci&oacute;n en ingl&eacute;s.</p>
+
+                            <div class="field-group">
+                                <label for="newsTitleEn">T&iacute;tulo en ingl&eacute;s</label>
+                                <input id="newsTitleEn" type="text" maxlength="180" placeholder="Write the news title in English">
+                            </div>
+
+                            <div class="field-group">
+                                <label for="newsDescriptionEn">Descripci&oacute;n en ingl&eacute;s</label>
+                                <textarea id="newsDescriptionEn" placeholder="Write the news description in English"></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="card">
+                    <h3 class="section-title">Noticias publicadas</h3>
+                    <p class="section-subtitle">Aquí verás todas las noticias del refugio con su fecha de publicación.</p>
+
+                    <div class="table-toolbar">
+                        <div class="filter-box">
+                            <select id="newsSortFilter">
+                                <option value="recent">Más recientes</option>
+                                <option value="oldest">Más antiguos</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Título</th>
+                                    <th>Descripción</th>
+                                    <th>Imagen</th>
+                                    <th>Fecha de publicación</th>
+                                    <th>Eliminar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="newsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="newsTableLoader" class="table-loading hidden">
+                        <div class="table-loading-spinner"></div>
+                        <span>Cargando publicaciones...</span>
+                    </div>
+                    <p id="emptyNewsMessage" class="empty-state">Todavía no has publicado ninguna noticia.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div id="newsModal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
+            <h3 id="newsModalTitle" class="modal-title">Mensaje</h3>
+            <p id="newsModalText" class="modal-text"></p>
+            <div class="modal-actions">
+                <button id="newsModalCancel" class="modal-btn modal-btn-secondary" type="button">Cancelar</button>
+                <button id="newsModalConfirm" class="modal-btn modal-btn-primary" type="button">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/bar_top.js"></script>
+    <script src="js/news.js"></script>
+    <script>
+        loadSidebar("news");
+    </script>
+</body>
+</html>

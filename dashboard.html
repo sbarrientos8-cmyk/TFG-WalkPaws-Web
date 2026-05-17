@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel de Control - Refugio</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/sidebar_style.css" />
+    <link rel="stylesheet" href="css/sites/dashboard.css" />
+</head>
+<body>
+
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2 id="topbarTitle">Dashboard</h2>
+
+            <div class="user-info">
+                <div class="user-details">
+                    <p id="topbarShelterName">Cargando refugio...</p>
+                    <span id="topbarShelterEmail">Cargando email...</span>
+                </div>
+                <img id="topbarShelterPhoto" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Refugio" />
+            </div>
+        </header>
+
+        <div class="content-area">
+            <div id="dashboardPageLoader" class="page-loading-overlay" aria-live="polite">
+                <div class="page-loading-content">
+                    <div class="page-loading-spinner" aria-hidden="true"></div>
+                    <span>Cargando</span>
+                </div>
+            </div>
+
+        <div class="container page-loading-main" id="dashboardPageContent">
+            <div class="page-intro">
+                <h1 class="page-title">Dashboard</h1>
+                <p class="page-subtitle">Resumen general del refugio con estadísticas, donaciones y actividad reciente.</p>
+            </div>
+
+            <div class="widgets-grid">
+                <div class="widget-card">
+                    <div class="widget-data">
+                        <h3 id="dogsCount">0</h3>
+                        <p>Número de perros</p>
+                    </div>
+                    <div class="widget-icon icon-green">
+                        <i class="fas fa-dog"></i>
+                    </div>
+                </div>
+
+                <div class="widget-card">
+                    <div class="widget-data">
+                        <h3 id="walkableCount">0</h3>
+                        <p>Perros paseables</p>
+                    </div>
+                    <div class="widget-icon icon-green">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                </div>
+
+                <div class="widget-card">
+                    <div class="widget-data">
+                        <h3 id="disabledCount">0</h3>
+                        <p>Perros con discapacidad</p>
+                    </div>
+                    <div class="widget-icon icon-green">
+                        <i class="fas fa-briefcase-medical"></i>
+                    </div>
+                </div>
+
+                <div class="widget-card widget-highlight">
+                    <div class="widget-data">
+                        <h3 id="raisedMoney">0€</h3>
+                        <p>Recaudado total de esta semana</p>
+                    </div>
+                    <div class="widget-icon icon-dark">
+                        <i class="fas fa-donate"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h3 class="panel-title">Razas del refugio</h3>
+                            <p class="panel-subtitle">Distribución actual de perros por raza</p>
+                        </div>
+                    </div>
+
+                    <div class="breed-panel-content">
+                        <div class="breed-chart-wrap">
+                            <div id="breedChart" class="breed-chart"></div>
+                            <div class="breed-chart-center">
+                                <span>Total</span>
+                                <strong id="breedChartTotal">0</strong>
+                            </div>
+                        </div>
+
+                        <div id="breedLegend" class="breed-legend"></div>
+                    </div>
+                </section>
+
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h3 class="panel-title">Donaciones</h3>
+                            <p class="panel-subtitle">Las 4 más cercanas a completarse</p>
+                        </div>
+                    </div>
+
+                    <div id="donationsList" class="donation-list"></div>
+                </section>
+            </div>
+
+            <div class="bottom-grid">
+                <section class="panel-card walks-card compact-walks-card">
+                    <div class="panel-header">
+                        <div>
+                            <h3 class="panel-title">Últimos Paseos</h3>
+                        </div>
+                    </div>
+
+                    <div id="walksList" class="walks-list"></div>
+                </section>
+
+                <div class="right-mini-grid">
+                    <section class="panel-card mini-feature-card">
+                        <div class="panel-header mini-header">
+                            <div>
+                                <h3 class="panel-title mini-title">Perro favorito</h3>
+                                <p class="panel-subtitle mini-subtitle">El más paseado</p>
+                            </div>
+                        </div>
+
+                        <div id="favoriteDogContent"></div>
+                    </section>
+
+                    <section class="panel-card mini-feature-card">
+                        <div class="panel-header mini-header">
+                            <div>
+                                <h3 class="panel-title mini-title">Persona más activa</h3>
+                                <p class="panel-subtitle mini-subtitle">Más paseos realizados</p>
+                            </div>
+                        </div>
+
+                        <div id="topWalkerContent"></div>
+                    </section>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="js/sidebar.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/bar_top.js"></script>
+    <script src="js/dashboard.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            try {
+                loadSidebar("dashboard");
+                await loadShelterTopBar("Dashboard");
+                await initDashboard();
+            } catch (error) {
+                console.error("Error inicializando dashboard:", error);
+            }
+        });
+    </script>
+</body>
+</html>

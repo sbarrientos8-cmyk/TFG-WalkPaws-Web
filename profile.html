@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Perfil - WalkPaws</title>
+
+    <link rel="stylesheet" href="css/sidebar_style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/sites/profile.css" />
+    
+</head>
+<body>
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2 id="topbarTitle">Mi Perfil</h2>
+
+            <div class="user-info">
+                <div class="user-details">
+                    <p id="topbarShelterName">Cargando refugio...</p>
+                    <span id="topbarShelterEmail">Cargando email...</span>
+                </div>
+                <img id="topbarShelterPhoto" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Refugio">
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="profile-layout">
+                <div class="profile-column">
+                    <section class="profile-section">
+                        <div class="section-header">
+                            <h3>Datos del refugio</h3>
+                        </div>
+
+                        <div class="section-content">
+                            <div class="profile-photo-inline">
+                                <div class="profile-image-wrapper">
+                                    <img
+                                        id="refugePreviewCenter"
+                                        class="profile-hero-image"
+                                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+                                        alt="Perfil"
+                                    />
+                                    <div class="profile-image-placeholder" id="profileImagePlaceholder">Cargando</div>
+                                    <label for="image" class="profile-image-edit-btn">
+                                        <i class="fas fa-pen"></i>
+                                    </label>
+                                    <input type="file" id="image" name="image" class="hidden-file" accept=".jpg,.jpeg,.png,.webp">
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-field">
+                                    <div class="field-label">Nombre del refugio</div>
+                                    <div class="field-control">
+                                        <input type="text" id="name" placeholder="Nombre del refugio">
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <div class="field-label">Descripción</div>
+                                    <div class="field-control">
+                                        <textarea id="description" placeholder="Describe brevemente el refugio"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <div class="field-label">Teléfono</div>
+                                    <div class="field-control">
+                                        <input type="tel" id="phone" placeholder="Número de teléfono">
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <div class="field-label">Correo electrónico</div>
+                                    <div class="field-control">
+                                        <input type="email" id="contact_email" placeholder="Correo electrónico">
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <div class="field-label">Contraseña</div>
+                                    <div class="field-control">
+                                        <div class="double-fields">
+                                            <input type="password" id="password" placeholder="Contraseña">
+                                            <input type="password" id="confirmPassword" placeholder="Confirmar contraseña">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="profile-section">
+                        <div class="section-header">
+                            <h3>Otros datos</h3>
+                        </div>
+
+                        <div class="section-content">
+                            <div class="form-grid">
+                                <div class="form-field">
+                                    <div class="field-label">Documento de verificación</div>
+                                    <div class="field-control">
+                                        <input type="file" id="verificationDoc" name="verificationDoc" accept=".pdf,.jpg,.jpeg,.png">
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <div class="field-label">Titular de la cuenta</div>
+                                    <div class="field-control">
+                                        <input type="text" id="account_holder_name" placeholder="Nombre del titular">
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <div class="field-label">IBAN</div>
+                                    <div class="field-control">
+                                        <input type="text" id="iban" placeholder="ES12 3456 7890 1234 5678 9012" maxlength="34">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="profile-column profile-column--full">
+                    <section class="profile-section">
+                        <div class="section-header">
+                            <h3>Datos de dirección</h3>
+                        </div>
+
+                        <div class="section-content">
+                            <div class="map-block">
+                                <p class="map-top-text">
+                                    Selecciona en el mapa la ubicación exacta del refugio.
+                                </p>
+
+                                <div id="map"></div>
+
+                                <p class="help-text">
+                                    Haz clic en el mapa para marcar la ubicación exacta del refugio.
+                                </p>
+                            </div>
+
+                            <div style="height: 24px;"></div>
+
+                            <div class="form-grid">
+                                <div class="form-field">
+                                    <div class="field-label">Calle</div>
+                                    <div class="field-control">
+                                        <input type="text" id="street" placeholder="Calle" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <div class="field-label">Código postal</div>
+                                    <div class="field-control">
+                                        <input type="text" id="postcode" placeholder="Código postal" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <div class="field-label">Ciudad</div>
+                                    <div class="field-control">
+                                        <input type="text" id="city" placeholder="Ciudad" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <div class="field-label">Paí­s</div>
+                                    <div class="field-control">
+                                        <input type="text" id="country" placeholder="Pa­s" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <div class="field-label">Dirección formateada</div>
+                                    <div class="field-control">
+                                        <input type="text" id="formatted_address" placeholder="Dirección completa" readonly>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <input type="hidden" id="latitude" name="latitude">
+                            <input type="hidden" id="longitude" name="longitude">
+                            <input type="hidden" id="place_id" name="place_id">
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <div class="page-actions">
+                <button class="save-btn" type="button" id="saveProfileButton">Guardar cambios</button>
+                <p id="profileError" class="status-message error"></p>
+                <p id="profileSuccess" class="status-message success"></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/bar_top.js"></script>
+    <script src="js/shelter.js"></script>
+    <script src="js/profile.js"></script>
+
+    <script>
+        loadSidebar("profile");
+    </script>
+</body>
+</html>

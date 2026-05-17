@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WalkPaws - Login</title>
+    <link rel="stylesheet" href="css/sites/login.css" />
+
+</head>
+<body>
+
+    <header>
+        <div class="logoWrapper">
+            <div class="iconBackground">
+                <img src="images/icons/Paw_Print.svg" placeholder="walkPawsLogo"/>
+            </div>
+            <span>WalkPaws</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <form class="login-area" id="loginForm">
+            <div class="page-header">
+                <h1>Bienvenido de nuevo</h1>
+                <p>Ingresa tus credenciales para acceder al portal de tu refugio</p>
+            </div>
+
+            <div class="form-input">
+                <label for="email">Correo electrónico</label>
+
+                <div class="input-wrapper">
+                    <span class="input-icon" aria-hidden="true">
+                        <img src="images/icons/envelop.svg" />
+                    </span>
+
+                    <input id="email" type="email" placeholder="contacto@refugio.com" required/>
+                </div>
+            </div>
+
+            <div class="form-input">
+                <label for="password">Contraseña</label>
+
+                <div class="input-wrapper">
+                    <span class="input-icon" aria-hidden="true">
+                        <img src="images/icons/lock.svg" />
+                    </span>
+
+                    <input id="password" type="password" placeholder="·········" required/>
+                </div>
+            </div>
+
+            <div class="additional-info">
+                
+                <div class="remember">
+                    <input type="checkbox" class="remember-box" name="rememberMe" id="rememberMe">
+                    <label for="rememberMe">Recordarme</label>
+                </div>
+
+                <a href="#">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <p id="loginError" class="form-error"></p>
+
+
+            <button type="submit" id="loginButton">Iniciar Sesión</button>
+
+
+            <span id="noAccount">¿No tienes una cuenta de refugio aún? <a href="register.html" id="registerRef">Registrate aquí</a></span>
+        </form>
+
+        <div class="image-box">
+            <img src="images/intro/image_intro.png" alt="refugio">
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

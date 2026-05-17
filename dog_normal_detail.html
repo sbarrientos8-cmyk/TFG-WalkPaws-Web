@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalle del perro - WalkPaws</title>
+
+    <link rel="stylesheet" href="css/sidebar_style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/sites/dog_normal_detail.css" />
+
+</head>
+<body>
+    <div id="sidebar-container"></div>
+    <div class="page-loading-overlay" id="detailPageLoader">
+        <div class="page-loading-card">
+            <div class="page-loading-spinner"></div>
+            <div class="page-loading-text">Cargando</div>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" class="back-btn" id="backToDogsBtn" title="Volver a gestión de perros">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 class="topbar-title" id="topbarTitle">Detalle del perro</h2>
+            </div>
+
+            <div class="user-info">
+                <div class="user-details">
+                    <p id="topbarShelterName">Cargando refugio...</p>
+                    <span id="topbarShelterEmail">Cargando email...</span>
+                </div>
+                <img id="topbarShelterPhoto" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Refugio" />
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="page-back-row">
+                <button type="button" class="page-back-btn" id="backToDogsInlineBtn">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Volver</span>
+                </button>
+            </div>
+
+            <!-- HERO -->
+            <section class="dog-hero">
+                <div class="dog-photo-wrap">
+                    <img id="dogPhoto" src="assets/images/default-dog.png" alt="Perro" />
+                </div>
+
+                <div class="dog-main-info">
+                    <div class="dog-title-row">
+                        <h1 class="dog-name" id="dogName">Cargando...</h1>
+
+                        <div class="dog-meta">
+                            <span id="dogBreed">Raza</span>
+                            <span class="separator">·</span>
+                            <span id="dogAge">Edad</span>
+
+                            <span id="dogWalkableBadge" class="status-badge walkable">
+                                <i class="fas fa-heart"></i>
+                                Paseable
+                            </span>
+                        </div>
+
+                        <div class="dog-secondary-line" id="dogShelterText">
+                            Refugio
+                        </div>
+
+                        <div class="dog-tertiary-line" id="dogExtraText">
+                        </div>
+                    </div>
+
+                    <div class="mode-toolbar" id="walkModeToolbar">
+                        <div class="mode-tabs">
+                            <button type="button" class="mode-tab active" data-mode="day" id="modeDayBtn">Día</button>
+                            <button type="button" class="mode-tab" data-mode="week" id="modeWeekBtn">Semana</button>
+                            <button type="button" class="mode-tab" data-mode="month" id="modeMonthBtn">Mes</button>
+                        </div>
+
+                        <div class="date-controls">
+                            <div class="date-box" id="dayPickerBox">
+                                <i class="fas fa-calendar-alt"></i>
+                                <input type="date" id="dayPicker" />
+                            </div>
+
+                            <div class="date-box hidden" id="weekPickerBox">
+                                <i class="fas fa-calendar-week"></i>
+                                <input type="week" id="weekPicker" />
+                            </div>
+
+                            <div class="date-box hidden" id="monthPickerBox">
+                                <i class="fas fa-calendar"></i>
+                                <input type="month" id="monthPicker" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="walk-empty-label hidden" id="noWalksLabel">
+                        No hay paseos registrados con la opción seleccionada.
+                    </div>
+
+                    <section class="dog-inline-details hidden" id="dogInlineDetails">
+                        <article class="dog-inline-card">
+                            <h3>Descripción</h3>
+                            <p id="dogDescriptionInline">Cargando descripción...</p>
+                        </article>
+
+                        <article class="dog-inline-card">
+                            <h3>Historia</h3>
+                            <p id="dogStoryInline">Cargando historia...</p>
+                        </article>
+                    </section>
+                </div>
+            </section>
+
+            <section class="info-grid" id="dogInfoGrid">
+                <article class="info-block">
+                    <h3>Descripción</h3>
+                    <p id="dogDescription">Cargando descripción...</p>
+                </article>
+
+                <article class="info-block">
+                    <h3>Historia</h3>
+                    <p id="dogStory">Cargando historia...</p>
+                </article>
+            </section>
+
+            <!-- MÉTRICAS -->
+            <section class="stats-grid" id="walkStatsSection">
+                <article class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="statWalksCount">0 paseos</div>
+                        <div class="stat-label" id="statWalksLabel">Paseos realizados en el periodo seleccionado</div>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="statKm">0 km</div>
+                        <div class="stat-label" id="statKmLabel">Kilómetros recorridos en el periodo seleccionado</div>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="statTime">0 min</div>
+                        <div class="stat-label" id="statTimeLabel">Tiempo total fuera en el periodo seleccionado</div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- GRÁFICO -->
+            <section class="analytics-card" id="analyticsSection">
+                <h3 class="section-title" id="analyticsTitle">Actividad semanal</h3>
+                <p class="section-subtitle" id="analyticsSubtitle">Kilómetros recorridos durante el periodo seleccionado</p>
+
+                <div class="chart-panel" id="chartPanel">
+                    <div id="activityChartContainer" class="chart-placeholder">
+                        Aquí se mostrará el gráfico dinámico desde dog_detail.js
+                    </div>
+                </div>
+            </section>
+
+            <!-- TABLA DETALLADA -->
+            <section class="table-card" id="walkDetailsSection">
+                <div class="table-card-header">
+                    <h3 id="detailsTableTitle">Actividad detallada</h3>
+                    <p id="detailsTableSubtitle">Información detallada según el modo seleccionado</p>
+                </div>
+
+                <div class="table-wrapper">
+                    <!-- Tabla para día -->
+                    <table id="dayDetailsTable">
+                        <thead>
+                            <tr>
+                                <th>Persona</th>
+                                <th>Tiempo total</th>
+                                <th>Kilómetros</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dayDetailsBody">
+                            <tr>
+                                <td colspan="3" class="empty-state">Cargando actividad del día...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Tabla para semana/mes -->
+                    <table id="periodDetailsTable" class="hidden">
+                        <thead>
+                            <tr>
+                                <th id="periodColumnTitle">Día</th>
+                                <th>Personas</th>
+                                <th>Paseos</th>
+                                <th>Tiempo total</th>
+                                <th>Kilómetros</th>
+                            </tr>
+                        </thead>
+                        <tbody id="periodDetailsBody">
+                            <tr>
+                                <td colspan="5" class="empty-state">Cargando actividad del periodo...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+           <!-- DONACIONES -->
+            <div class="donation-empty-label hidden" id="noDonationsLabel">
+                Este perro aún no ha recibido donaciones.
+            </div>
+
+            <section class="analytics-card hidden" id="donationsSection">
+                <div class="donations-header-grid">
+                    <div>
+                        <h3 class="section-title">Donaciones recibidas</h3>
+                        <p class="section-subtitle" id="donationsSubtitle">
+                            Resumen económico y detalle de las aportaciones recibidas por este perro
+                        </p>
+                    </div>
+                </div>
+
+                <div class="donation-summary-layout" id="donationSummaryLayout">
+                    <!-- CARD PROGRESO -->
+                    <div class="donation-gauge-card donation-collect-card" id="donationCollectCard">
+                        <div class="donation-gauge-title">Progreso de recaudación</div>
+
+                        <div class="donut-wrap">
+                            <div class="donut-chart" id="donationDonut">
+                                <div class="donut-inner">
+                                    <div class="donut-percent" id="donationPercent">0%</div>
+                                    <div class="donut-status" id="donationStatus">Sin objetivo</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="donation-total-box" id="donationTotalBox">
+                            Total recaudado: 0,00 €
+                        </div>
+
+                        <!-- OVERLAY CUANDO LLEGA AL 100% -->
+                        <div class="collect-overlay hidden" id="collectOverlay">
+                            <div class="collect-overlay-content">
+                                <p class="collect-overlay-text">
+                                    La recaudación ha llegado al objetivo.
+                                </p>
+                                <button type="button" class="collect-btn" id="collectFundsBtn">
+                                    Recoger lo recaudado
+                                </button>
+                            </div>
+                        </div>
+                        <div class="bank-data-warning" id="bankDataWarning">
+                            No tiene registrados el nombre del titular y el IBAN.
+                        </div>
+                    </div>
+
+                    <!-- CARD MÉTRICAS / FACTURA -->
+                    <div class="donation-side-column" id="donationSideColumn">
+                        <div class="donation-metrics-grid" id="donationMetricsGrid">
+                            <article class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-hand-holding-heart"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="donationCountValue">0</div>
+                                    <div class="stat-label">Número total de donaciones</div>
+                                </div>
+                            </article>
+
+                            <article class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-coins"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="pointsDonationValue">0 pts</div>
+                                    <div class="stat-label">Puntos aportados</div>
+                                </div>
+                            </article>
+
+                            <article class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-euro-sign"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="moneyDonationValue">0,00 €</div>
+                                    <div class="stat-label">Dinero aportado</div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- CARD FACTURA -->
+                        <div class="invoice-card hidden" id="invoiceCard">
+                            <div class="invoice-card-header">
+                                <h4>Subir factura</h4>
+                                <p>
+                                    Sube la factura correspondiente al gasto realizado con lo recaudado.
+                                </p>
+                            </div>
+
+                            <div class="invoice-card-body">
+                                <file-uploader
+                                    class="uploader"
+                                    id="uploader-pdf"
+                                    label="Adjuntar documento (PDF)"
+                                    hint="Sube un documento que acredite que el centro es un refugio o asociación registrada. Máximo 10 MB."
+                                    accept="application/pdf"
+                                    max-size="10"
+                                ></file-uploader>
+
+                                <button type="button" class="invoice-upload-btn" id="uploadInvoiceBtn">
+                                    Subir factura
+                                </button>
+
+                                <div class="invoice-feedback hidden" id="invoiceFeedback"></div>
+                                <button type="button" class="invoice-replace-btn hidden" id="replaceInvoiceBtn">
+                                    Subir otra factura
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="table-card hidden" id="donationsTableSection">
+                <div class="table-card-header">
+                    <h3>Historial de donaciones</h3>
+                    <p>Usuarios que han contribuido con puntos o con dinero</p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="donationsTable">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Correo</th>
+                                <th>Fecha</th>
+                                <th>Tipo</th>
+                                <th>Aportación</th>
+                            </tr>
+                        </thead>
+                        <tbody id="donationsTableBody">
+                            <tr>
+                                <td colspan="5" class="empty-state">Este perro aÃºn no ha recibido donaciones.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <div class="simple-modal-overlay" id="collectInfoModal" aria-hidden="true">
+        <div class="simple-modal-box" role="dialog" aria-modal="true" aria-labelledby="collectInfoTitle">
+            <h3 id="collectInfoTitle">Dinero enviado</h3>
+            <p id="collectInfoText">
+                Se ha enviado el dinero a tu cuenta bancaria, ahora debes subir la factura en un plazo de dos semanas.
+            </p>
+            <div class="simple-modal-actions">
+                <button type="button" class="simple-modal-btn" id="collectInfoClose">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="components/fileUploader/fileUploader.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/bar_top.js"></script>
+    <script src="js/dog_detail.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            loadSidebar("dogs");
+        });
+    </script>
+</body>
+</html>

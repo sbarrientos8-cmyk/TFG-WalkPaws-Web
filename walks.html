@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paseos - WalkPaws</title>
+
+    <link rel="stylesheet" href="css/sidebar_style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <link rel="stylesheet" href="css/sites/walks.css" />
+</head>
+<body>
+
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2 id="topbarTitle">Paseos</h2>
+
+            <div class="user-info">
+                <div class="user-details">
+                    <p id="topbarShelterName">Cargando refugio...</p>
+                    <span id="topbarShelterEmail">Cargando email...</span>
+                </div>
+                <img id="topbarShelterPhoto" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Refugio">
+            </div>
+        </header>
+
+        <div class="content-area">
+            <div id="walksPageLoader" class="page-loading-overlay" aria-live="polite">
+                <div class="page-loading-content">
+                    <div class="page-loading-spinner" aria-hidden="true"></div>
+                    <span>Cargando</span>
+                </div>
+            </div>
+
+        <div class="container page-loading-main" id="walksPageContent">
+            <h1 class="page-title">Paseos del refugio</h1>
+            <p class="page-subtitle">
+                Consulta todos los paseos realizados, quién pasea a cada perro y el rendimiento general de los usuarios.
+            </p>
+
+            <div class="stats-caption">
+                <i class="fas fa-calendar-week"></i>
+                <span>Información semanal</span>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div>
+                        <h3 id="totalWalks">0</h3>
+                        <p>Total de paseos</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-route"></i></div>
+                </div>
+
+                <div class="stat-card">
+                    <div>
+                        <h3 id="totalKm">0 km</h3>
+                        <p>Kilómetros totales</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-road"></i></div>
+                </div>
+
+                <div class="stat-card">
+                    <div>
+                        <h3 id="totalPoints">0</h3>
+                        <p>Puntos generados</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-star"></i></div>
+                </div>
+
+                <div class="stat-card">
+                    <div>
+                        <h3 id="totalWalkers">0</h3>
+                        <p>Usuarios que han paseado</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                </div>
+            </div>
+
+            <!-- TABLA DE PASEOS -->
+            <section class="table-container">
+                <div class="table-header">
+                    <div class="table-header-copy">
+                        <h2>Paseos realizados</h2>
+                    </div>
+
+                    <div class="table-filters">
+                        <div class="filter-box">
+                            <i class="fas fa-calendar-day" style="color:#7a827e;"></i>
+                            <input type="date" id="walkDayFilter" aria-label="Filtrar paseos por día">
+                        </div>
+
+                        <div class="filter-box">
+                            <i class="fas fa-calendar-week" style="color:#7a827e;"></i>
+                            <input type="week" id="walkWeekFilter" aria-label="Filtrar paseos por semana">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-wrapper walkers-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Foto</th>
+                                <th>Nombre del perro</th>
+                                <th>Persona que paseó</th>
+                                <th>Tiempo del paseo</th>
+                                <th>Kilómetros realizados</th>
+                                <th>Puntos conseguidos</th>
+                                <th>Día</th>
+                                <th>Mapa</th>
+                            </tr>
+                        </thead>
+                        <tbody id="walksTableBody"></tbody>
+                    </table>
+
+                    <p id="emptyWalksMessage" class="empty-message">
+                        Todavía no hay paseos registrados en este refugio.
+                    </p>
+                </div>
+            </section>
+
+            <!-- TABLA DE USUARIOS -->
+            <section class="table-container">
+                <div class="table-header">
+                    <h2>Usuarios que han paseado en el refugio</h2>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Foto</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Total de puntos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="walkersTableBody"></tbody>
+                    </table>
+
+                    <p id="emptyWalkersMessage" class="empty-message">
+                        Todavía no hay usuarios con paseos registrados en este refugio.
+                    </p>
+                </div>
+            </section>
+        </div>
+        </div>
+    </main>
+
+    <!-- MODAL MAPA -->
+    <div id="walkMapModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="walkMapTitle">Mapa del paseo</h3>
+                <button type="button" class="close-modal-btn" id="closeWalkMapModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div id="walkMap"></div>
+
+            <div class="modal-footer" id="walkMapInfo">
+                Aquí se mostrará la ruta del paseo.
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/bar_top.js"></script>
+    <script src="js/shelter.js"></script>
+    <script src="js/walks.js"></script>
+
+    <script>
+        loadSidebar("walks");
+    </script>
+</body>
+</html>

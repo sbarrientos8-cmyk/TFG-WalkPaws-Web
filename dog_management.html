@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Perros - WalkPaws</title>
+    <link rel="stylesheet" href="css/sidebar_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/sites/dog_management.css" />
+
+</head>
+
+<div id="deleteDogModal" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+        <h3>Eliminar perro</h3>
+        <p id="deleteDogMessage">¿Seguro que quieres eliminar este perro?</p>
+
+        <div class="modal-actions">
+            <button type="button" class="btn btn-cancel" id="cancelDeleteDog">Cancelar</button>
+            <button type="button" class="btn btn-danger" id="confirmDeleteDog">Eliminar</button>
+        </div>
+    </div>
+</div>
+
+<body>
+
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+                <header class="topbar">
+            <h2 id="topbarTitle">Gestión de Perros</h2>
+
+            <div class="user-info">
+                <div class="user-details">
+                    <p id="shelterNameHeader">Cargando refugio...</p>
+                    <span id="shelterEmailHeader">Cargando email...</span>
+                </div>
+                <img id="topbarShelterPhoto" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Refugio">
+            </div>
+        </header>
+
+        <div class="content-area">
+        <div id="dogsPageLoader" class="page-loading-overlay" aria-live="polite">
+            <div class="page-loading-content">
+                <div class="page-loading-spinner" aria-hidden="true"></div>
+                <span>Cargando</span>
+            </div>
+        </div>
+
+        <div class="container page-loading-main" id="dogsPageContent">
+            <h1 class="page-title">Gestión de Perros</h1>
+            <p class="page-subtitle">Selecciona un perro de la tabla para consultar su información y el historial de sus paseos.</p>
+
+            <div class="top-actions">
+                <div class="left-actions">
+                    <button class="btn btn-tab active" id="btnEstables">Perros Estables</button>
+                    <button class="btn btn-tab" id="btnNecesitados">Perros Necesitados</button>
+                    <button class="btn btn-primary">
+                        <a href="add_dog_form.html" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Añadir perro
+                        </a>
+                    </button>
+                </div>
+
+                <div class="right-actions">
+                    <div class="search-filter-box">
+                        <i class="fas fa-search" style="color:#7a827e;"></i>
+                        <input type="text" id="dogSearchInput" placeholder="Buscar por nombre del perro">
+                    </div>
+
+                    <div class="filter-box">
+                        <i class="fas fa-filter" style="color:#7a827e;"></i>
+                        <select id="dogStateFilter">
+                            <option value="all">Filtrar por estado</option>
+                            <option value="walkable">Paseable</option>
+                            <option value="not_walkable">No paseable</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-box">
+                        <i class="fas fa-sliders-h" style="color:#7a827e;"></i>
+                        <select id="dogSexFilter">
+                            <option value="all">Filtrar por sexo</option>
+                            <option value="male">Macho</option>
+                            <option value="female">Hembra</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container" id="tablaEstables">
+                <div class="table-header">
+                    <h3>Listado de perros estables</h3>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Foto</th>
+                                <th>Nombre</th>
+                                <th>Raza</th>
+                                <th>Sexo</th>
+                                <th>Fecha de nacimiento</th>
+                                <th>Edad</th>
+                                <th>Descripción</th>
+                                <th>Historia</th>
+                                <th>Estado</th>
+                                <th>Último paseo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stableDogsTableBody"></tbody>
+                    </table>
+
+                    <p id="emptyStableDogsMessage" style="display:none; color:#777; padding:18px 22px;">
+                        Todavía no has añadido perros estables en este refugio.
+                    </p>
+                </div>
+            </div>
+
+            <div class="table-container hidden-table" id="tablaNecesitados">
+                <div class="table-header">
+                    <h3>Listado de perros necesitados</h3>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Foto</th>
+                                <th>Nombre</th>
+                                <th>Raza</th>
+                                <th>Sexo</th>
+                                <th>Fecha de nacimiento</th>
+                                <th>Edad</th>
+                                <th>Historia</th>
+                                <th>Estado</th>
+                                <th>Descripción del estado</th>
+                                <th>Dinero que necesita</th>
+                                <th>Dinero recaudado</th>
+                                <th>Último paseo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="neededDogsTableBody"></tbody>
+                    </table>
+
+                    <p id="emptyNeededDogsMessage" style="display:none; color:#777; padding:18px 22px;">
+                        Todavía no has añadido perros necesitados en este refugio.
+                    </p>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/bar_top.js"></script>
+    <script src="js/dogs.js"></script>
+    <script>
+        loadSidebar("dogs");
+    </script>
+</body>
+</html>
+
+

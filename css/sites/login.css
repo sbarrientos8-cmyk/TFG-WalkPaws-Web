@@ -1,0 +1,277 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7f6;
+    margin: 0;
+}
+
+.page-header h1 {
+    color: #000000c3;
+    margin: 0;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.page-header p {
+    color: #00000065;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.form-error {
+    color: #b42318;
+    font-size: 14px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+.form-success {
+    color: #157347;
+    font-size: 14px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+header{
+    width: 50vw;
+}
+
+.logoWrapper{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-left: 25px;
+    margin-top: 20px;
+}
+
+.iconBackground{
+    background-color: #D0FAE5;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+}
+
+.logoWrapper img{
+    width: 150%;
+}
+
+.logoWrapper span {
+    font-size: 22px;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+.container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-height: 91vh;
+    padding: 0px 150px;
+    box-sizing: border-box;
+}
+
+/* ZONA IZQUIERDA */
+
+.login-area {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-top: 80px;
+    padding-left: 9%;
+}
+
+.page-header{
+    margin-bottom: 50px;
+}
+
+
+.form-input {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+.form-input label {
+    margin-bottom: 5px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #222;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 80%;
+    padding: 10px 15px;
+    margin-bottom: 18px;
+
+    border: 1px solid #d9d9d9;
+    border-radius: 12px;
+    background-color: #fff;
+    box-sizing: border-box;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-wrapper:focus-within {
+    border-color: #1f5c43;
+}
+
+.input-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.input-icon img {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #8a8a8a;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.form-input input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    background: transparent;
+    color: #333;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.form-input input::placeholder {
+    color: #8a8a8a;
+}
+
+.additional-info{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 79%;
+    margin-bottom: 50px;
+}
+
+.remember{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    user-select: none;
+    cursor: pointer;
+    font-weight: lighter;
+
+}
+
+.remember > *{
+    cursor: pointer;
+}
+
+.remember-box{
+    width: 15px;
+    height: 15px;
+    border: solid 1px #1f6149;
+    border-radius: 5px;
+    margin-right: 10px;
+    accent-color: #1f6149;
+}
+
+.additional-info a{
+    text-decoration: none;
+    color: #1f6149;
+}
+
+.additional-info a:hover{
+    color: #184a37;
+    
+}
+
+#loginButton {
+    width: 80%;
+    padding: 15px;
+    background: #1f5c43;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#noAccount{
+    margin-top: 20%;
+    align-self: center;
+    margin-right: 20%;
+}
+
+#loginButton:hover {
+    background: #174836;
+}
+
+#registerRef{
+    margin-left: 10px;
+    text-decoration: none;
+    color: #1f6149;
+}
+
+#registerRef:hover {
+    text-decoration: underline;
+}
+
+/* IMAGEN */
+
+.image-box {
+    display: flex;
+    width: 50%;
+    height: 80vh;
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .container {
+        flex-direction: column;
+        justify-content: center;
+        padding: 40px 30px;
+        gap: 40px;
+    }
+
+    .login-area,
+    .image-box {
+        width: 100%;
+    }
+
+    .login-box {
+        margin-left: 0;
+        max-width: 100%;
+    }
+
+    .image-box img {
+        max-width: 500px;
+    }
+
+    h1 {
+        font-size: 44px;
+    }
+}
+

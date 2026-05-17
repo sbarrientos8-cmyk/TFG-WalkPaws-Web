@@ -1,0 +1,239 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Añadir Nuevo Perro - WalkPaws</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/sidebar_style.css">
+    <link rel="stylesheet" href="css/sites/add_dog_form.css" />
+
+</head>
+<body>
+
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="page-header-left">
+                <button type="button" class="back-btn" id="backButton" title="Volver a gestion de perros">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 id="topbarTitle">A&ntilde;adir perro</h2>
+            </div>
+            <div class="user-info">
+                <div class="user-details">
+                    <p id="topbarShelterName">Cargando refugio...</p>
+                    <span id="topbarShelterEmail">Cargando email...</span>
+                </div>
+                <img id="topbarShelterPhoto" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Refugio">
+            </div>
+        </header>
+
+        <div class="page-wrap">
+            <div class="page-back-row">
+                <button type="button" class="page-back-btn" id="backButtonInline">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Volver</span>
+                </button>
+            </div>
+
+            <div class="dog-card">
+                <div class="top-photo-section">
+                    <div class="photo-preview" id="photoPreview">
+                        <i class="fas fa-paw"></i>
+                    </div>
+
+                    <div class="photo-actions">
+                        <label>Foto del perro</label>
+                        <label for="dogPhoto" class="photo-btn">
+                            <i class="fas fa-plus"></i>
+                            Añadir foto
+                        </label>
+                        <input type="file" id="dogPhoto" class="hidden-input" accept=".jpg,.jpeg,.png,.webp">
+                        <span class="photo-note">Sube una imagen clara del perro.</span>
+                    </div>
+                </div>
+
+                <form id="addDogForm">
+                    <div class="form-grid">
+
+                        <div class="section-block half-width">
+                            <h3>Identificación</h3>
+
+                            <div class="field-group">
+                                <label for="dogName">Nombre</label>
+                                <input type="text" id="dogName" placeholder="Nombre del perro">
+                            </div>
+
+                            <div class="field-group">
+                                <label for="dogSex">Sexo</label>
+                                <select id="dogSex">
+                                    <option value="">Selecciona una opción</option>
+                                    <option>Macho</option>
+                                    <option>Hembra</option>
+                                    <option>Desconocido</option>
+                                </select>
+                            </div>
+
+                            <div class="switch-row">
+                                <div class="switch-text">
+                                    <span>¿Se puede pasear?</span>
+                                    <small>Indica si está disponible para paseos</small>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="isWalkable" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="switch-row">
+                                <div class="switch-text">
+                                    <span>¿Mostrar en la app?</span>
+                                    <small>Controla si será visible para los usuarios</small>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="isActive" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="section-block half-width">
+                            <h3>Perfil</h3>
+
+                            <div class="field-group">
+                                <label for="dogBreed">Raza</label>
+                                <input type="text" id="dogBreed" placeholder="Raza">
+                            </div>
+
+                            <div class="field-group">
+                                <label for="birthDate">Fecha de nacimiento</label>
+                                <input type="date" id="birthDate">
+                            </div>
+
+                            <div class="field-group">
+                                <label for="dogAge">Edad</label>
+                                <input type="text" id="dogAge" placeholder="Edad en años" readonly>
+                                <div class="field-help">Se calcula automáticamente a partir de la fecha de nacimiento.</div>
+                            </div>
+                        </div>
+
+                        <div class="section-block half-width">
+                            <h3>Descripción e Historia</h3>
+
+                            <div class="field-group">
+                                <label for="dogDescription">Descripción</label>
+                                <textarea id="dogDescription" placeholder="Descripción breve del perro"></textarea>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="dogStory">Historia</label>
+                                <textarea id="dogStory" placeholder="Historia completa del perro"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="section-block half-width">
+                            <h3>Condiciones Especiales y Ayuda</h3>
+
+                            <div class="switch-row">
+                                <div class="switch-text">
+                                    <span>¿Perro necesitado?</span>
+                                    <small>Marca si necesita ayuda o tratamiento</small>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="needsHelpSwitch">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="stateDescription">Descripción de la discapacidad</label>
+                                <textarea id="stateDescription" placeholder="Ej. fiebre, herida, recuperación, medicación..."></textarea>
+                            </div>
+
+                            <div class="money-box">
+                                <div class="field-group">
+                                    <label for="donationGoal">Dinero que necesita</label>
+                                    <input type="number" id="donationGoal" placeholder="0.00">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block full-width english-section">
+                            <h3 class="language-title">
+                                <img class="language-flag" src="images/icons/uk-flag.svg" alt="Bandera británica">
+                                Informaci&oacute;n en ingl&eacute;s
+                            </h3>
+
+                            <div class="english-fields-grid">
+                                <div class="field-group">
+                                    <label for="dogBreedEn">Raza en ingl&eacute;s</label>
+                                    <input type="text" id="dogBreedEn" placeholder="Breed in English">
+                                </div>
+
+                                <div class="field-group">
+                                    <label for="dogDescriptionEn">Descripci&oacute;n en ingl&eacute;s</label>
+                                    <textarea id="dogDescriptionEn" placeholder="Short description in English"></textarea>
+                                </div>
+
+                                <div class="field-group">
+                                    <label for="dogStoryEn">Historia en ingl&eacute;s</label>
+                                    <textarea id="dogStoryEn" placeholder="Dog story in English"></textarea>
+                                </div>
+
+                                <div class="field-group">
+                                    <label for="stateDescriptionEn">Descripci&oacute;n de la discapacidad en ingl&eacute;s</label>
+                                    <textarea id="stateDescriptionEn" placeholder="Disability description in English"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="field-help english-help">Añade los campos para que en la app se pueda ver en ingles</div>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-cancel" id="cancelButton">Cancelar</button>
+                        <button type="submit" class="btn btn-save" id="submitDogButton">Añadir perro</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div id="dogSuccessModal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="dogSuccessModalTitle">
+            <h3 id="dogSuccessModalTitle" class="modal-title">Perro guardado</h3>
+            <p id="dogSuccessModalText" class="modal-text"></p>
+            <div class="modal-actions">
+                <button id="dogSuccessModalConfirm" class="modal-btn modal-btn-primary" type="button">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/bar_top.js"></script>
+    <script src="js/shelter.js"></script>
+    <script src="js/add_dogs.js"></script>
+
+    <script>
+        loadSidebar("dogs");
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const dogId = params.get("id");
+
+                await loadShelterTopBar(dogId ? "Modificar perro" : "Añadir perro");
+                await loadDogForEdit();
+            } catch (error) {
+                console.error("Error cargando topbar:", error);
+            }
+        });
+    </script>
+</body>
+</html>
+
+
